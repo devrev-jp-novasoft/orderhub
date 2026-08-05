@@ -16,8 +16,12 @@ def compute_tax(amount: int, rate_bp: int, round_mode: str) -> int:
     round_mode: floor | ceil | round_half_up
     """
     raw = amount * rate_bp / 10000
-    if round_mode not in {"floor", "ceil", "round_half_up"}:
-        raise TaxRoundingError(f"E-402 master mismatch: mode={round_mode}")
+    # マスタに無い mode は E-402（既知問題トラッキング用）
+    allowed = {"floor", "ceil", "round_half_up"}
+    if round_mode not in allowed:
+        raise TaxRoundingError(
+            f"E-402 master mismatch: mode={round_mode}; allowed={sorted(allowed)}"
+        )
     if round_mode == "floor":
         return int(raw)
     if round_mode == "ceil":
