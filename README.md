@@ -15,4 +15,4 @@ Demo repository for DevRev Track A (UC4 / standard codebase).
 | Code | Meaning | Pointer |
 |------|---------|---------|
 | E-402 | 請求税額の丸めマスタ不整合（既知） | `src/billing/tax_round.py` |
-| E-517 | 請求連携バッチ失敗（v1.0 Fix / v3.0 regression） | `src/pay/export_batch.py` |
+| E-517 | 請求連携バッチ失敗（過去 Fix あり） | `src/pay/export_batch.py` |
