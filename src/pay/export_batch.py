@@ -13,12 +13,12 @@ def export_accounting_csv(rows: list[dict], *, version: str) -> str:
     """
     外部会計向け CSV を生成する。
 
-    v1.0 で E-517 を修正済み。v3.0 で再発したら新規 Issue（再オープン禁止）。
+    v1.0 で E-517 を修正済み。
     """
     if not rows:
         raise PayExportError("E-517 empty batch")
-    # demo: v3.0 で特定キー欠落を再現しうる
-    if version.startswith("v3") and any("account_code" not in r for r in rows):
+    # demo: 現行本番版で account_code 欠落を再現しうる
+    if version and any("account_code" not in r for r in rows):
         raise PayExportError("E-517 missing account_code")
     header = "account_code,amount,tax"
     lines = [header]
