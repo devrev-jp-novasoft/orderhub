@@ -27,3 +27,5 @@ def compute_tax(amount: int, rate_bp: int, round_mode: str) -> int:
     if round_mode == "ceil":
         return int(raw) if raw == int(raw) else int(raw) + 1
     return int(raw + 0.5)
+
+# ISS-14 tax round 20260805T090819Z
